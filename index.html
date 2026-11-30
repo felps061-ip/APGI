@@ -1,1 +1,53 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bancos | Assistente Império</title><link rel="stylesheet" href="assets/css/styles.css"><script defer src="assets/js/app.js"></script><script defer src="assets/js/interface.js"></script><script defer src="assets/js/cidadao.js"></script></head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a><header><img class="imperio-logo" src="assets/img/logo-imperio.png" alt="Logo oficial Grupo Império"><small>GRUPO IMPÉRIO</small><p style="letter-spacing:2px;color:#e3c68a">Guia prático para portabilidade</p><h1>Assistente Império</h1><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" aria-label="Navegação principal"><a href="banco-roteiro.html">Banco / Roteiro</a><a href="quem-porta.html">Quem porta?</a><a href="especies.html">Guia por espécie</a><a href="minimos.html">Saldo e parcela mínima</a><a href="regras.html">Regras dos Bancos</a><a href="troco.html">Calculadora de troco</a><a href="calculadora-cidadao.html">Calculadora do cidadão</a><a href="checklist.html">Checklist</a></nav></header><main id="conteudo"><section id="inicio"><div class="tiles"><article><a href="finanto.html" style="color:inherit;text-decoration:none"><b>FINANTO</b></a></article><article><a href="quali.html" style="color:inherit;text-decoration:none"><b>QUALI</b></a></article><article><a href="icred.html" style="color:inherit;text-decoration:none"><b>iCRED</b></a></article><article><a href="happy.html" style="color:inherit;text-decoration:none"><b>HAPPY</b></a></article></div></section><footer class="credit">Grupo Império · Uso interno e restrito · Guia de pré-enquadramento, sujeito à confirmação operacional.<br>Site institucional — by: Tropa do Firewall - Equipe TI Império.</footer></main></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banco / Roteiro | Assistente Império</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .bank-tiles article { padding: 0; transition: transform .16s ease, box-shadow .16s ease; }
+    .bank-tiles article:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #00000014; }
+    .bank-card-link { display: flex; min-height: 108px; align-items: center; padding: 22px; color: inherit; text-decoration: none; }
+    .bank-card-link b { font-size: 26px; color: #82652d; }
+    .bank-card-link:focus-visible { border-radius: 10px; outline: 3px solid #b99852; outline-offset: 2px; }
+  </style>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/interface.js"></script>
+  <script defer src="assets/js/cidadao.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header>
+    <img class="imperio-logo" src="assets/img/logo-imperio.png" alt="Logo oficial Grupo Império">
+    <small>GRUPO IMPÉRIO</small>
+    <p style="letter-spacing:2px;color:#e3c68a">Guia prático para portabilidade</p>
+    <h1>Assistente Império</h1>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Navegação principal">
+      <a href="banco-roteiro.html">Banco / Roteiro</a>
+      <a href="quem-porta.html">Quem porta?</a>
+      <a href="especies.html">Guia por espécie</a>
+      <a href="minimos.html">Saldo e parcela mínima</a>
+      <a href="regras.html">Regras dos Bancos</a>
+      <a href="troco.html">Calculadora de troco</a>
+      <a href="calculadora-cidadao.html">Calculadora do cidadão</a>
+      <a href="checklist.html">Checklist</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <section>
+      <h2>Banco / Roteiro</h2>
+      <p>Escolha uma instituição para consultar o guia operacional e abrir ou baixar o roteiro disponível.</p>
+      <div class="tiles bank-tiles">
+        <article><a class="bank-card-link" href="finanto.html"><b>FINANTO</b></a></article>
+        <article><a class="bank-card-link" href="quali.html"><b>QUALI</b></a></article>
+        <article><a class="bank-card-link" href="icred.html"><b>iCRED</b></a></article>
+        <article><a class="bank-card-link" href="happy.html"><b>HAPPY</b></a></article>
+      </div>
+      <p class="muted">O material Happy disponível nesta versão é o guia textual. O PDF original não estava incorporado ao arquivo de referência.</p>
+    </section>
+    <footer class="credit">Grupo Império · Uso interno e restrito · Guia de pré-enquadramento, sujeito à confirmação operacional.<br>Site institucional — by: Tropa do Firewall - Equipe TI Império.</footer>
+  </main>
+</body>
+</html>
