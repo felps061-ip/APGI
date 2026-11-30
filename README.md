@@ -1,18 +1,70 @@
-# Assistente Império — versão local
+# APGI 2.0 — Assistente Império
 
-Abra `index.html` no Chrome ou Edge. Todas as páginas, estilos, scripts, logo e os três PDFs extraídos do arquivo original estão nesta pasta e não exigem conexão. Os links para o Banco Central e para o crédito institucional exigem internet. Alternativamente, na pasta deste projeto execute `python -m http.server 8000 --bind 127.0.0.1` e acesse `http://127.0.0.1:8000/`.
+Central interna de consulta, aprendizado e inteligência operacional de crédito do Grupo Império, com foco em portabilidade e crédito consignado. A aplicação foi reestruturada em React e preserva os roteiros, documentos e regras da versão estática original.
 
-O arquivo integral de referência e o README recebido estão em `referencia/`. Preserve-os. O PDF original da Happy não estava incorporado ao arquivo fornecido e não foi adicionado. As datas, regras, dúvidas e divergências bancárias devem ser verificadas com a mesa operacional antes do uso; não foram atualizadas nesta versão.
+## Stack
 
-Cada opção do menu possui uma página HTML própria. A calculadora do cidadão é independente da calculadora de troco e usa a fórmula de prestações fixas com capitalização mensal, sem tarifas, seguro ou CET. Para calcular, preencha três campos e deixe um vazio. Valores e prazos fracionários podem precisar de ajuste na prática. A simulação não representa aprovação ou proposta de crédito.
+- React, TypeScript e Vite;
+- Tailwind CSS com componentes locais inspirados no padrão shadcn/ui;
+- React Router e Lucide React;
+- Vitest para regras e cálculos;
+- Playwright para navegação e inspeção visual;
+- CSS Variables para temas claro, escuro e automático.
 
-## Estrutura
+## Pré-requisitos e execução
 
-- `index.html` e demais arquivos `.html`: páginas do guia.
-- `assets/css/styles.css`: estilos compartilhados.
-- `assets/js/app.js`: regras e funções do guia original; `interface.js`: menu; `cidadao.js`: simulação financeira.
-- `assets/img/`: logo extraída do original.
-- `documentos/`: roteiros Finanto, Quali e iCRED extraídos dos dados incorporados.
-- `referencia/`: aplicação completa original e README original.
+- Node.js 20 ou superior;
+- npm 10 ou superior.
 
-O material é restrito. Esta versão estática não tem autenticação e deve permanecer local até que a empresa configure proteção real para todas as páginas, dados e documentos no servidor. A presença de um menu ou de um endereço privado não fornece controle de acesso.
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+npm run lint
+npm run test
+npm run test:e2e
+```
+
+O servidor local padrão do Vite informa o endereço no terminal. O build de produção é gerado em `dist/`.
+
+## Arquitetura
+
+- `src/App.tsx`: layout global, rotas e páginas;
+- `src/data/apgi.ts`: regras operacionais, espécies, matriz de portabilidade, mínimos e fórmulas;
+- `src/styles/index.css`: tokens, temas e responsividade;
+- `tests/`: testes unitários e Playwright;
+- `documentos/`: PDFs originais preservados;
+- `legacy/` e páginas HTML na raiz: versão anterior preservada;
+- `docs/`: auditoria e relatório de migração;
+- `web.config`: fallback de rotas para IIS/Windows Server.
+
+## Temas e preferências
+
+O tema pode ser claro, escuro ou automático. Tema, modo de conteúdo, estado do menu, favoritos, histórico e checklist são salvos no `localStorage`. Nenhum dado pessoal de cliente deve ser inserido ou armazenado.
+
+## Atualização de regras
+
+Atualize `src/data/apgi.ts`, mantendo identificadores estáveis, status explícitos e a rastreabilidade para o documento original. Não transforme informação ausente em autorização ou recusa. Divergências devem permanecer sinalizadas até validação operacional.
+
+Para incluir uma instituição, adicione sua definição em `banks`, regras de portabilidade, espécies e mínimos, depois crie ou ajuste a rota correspondente. Documentos devem permanecer em `documentos/` e ser vinculados na definição do banco.
+
+## Calculadoras
+
+As fórmulas ficam em `src/data/apgi.ts`. Antes de alterá-las, atualize os casos de referência em `tests/business-rules.test.ts` e valide os resultados contra a versão original.
+
+## Hospedagem no Windows Server
+
+1. Execute `npm ci` e `npm run build`.
+2. Publique todo o conteúdo de `dist/` no diretório do site no IIS.
+3. Instale/habilite o módulo URL Rewrite do IIS.
+4. Preserve o `web.config` gerado no diretório publicado.
+5. Configure HTTPS e controle de acesso no servidor. A interface não substitui autenticação real.
+
+O `web.config` redireciona rotas React inexistentes fisicamente para `index.html`, mantendo PDFs e arquivos estáticos acessíveis diretamente.
+
+## Segurança
+
+O conteúdo é interno e restrito. Não publique o repositório ou `dist/` em ambiente público sem autorização. Não há backend, telemetria ou autenticação fictícia. Não armazene CPF, telefone, benefício, extratos ou outros dados sensíveis no navegador.
+
+Consulte `docs/AUDIT.md` e `docs/MIGRATION_REPORT.md` para inventário, divergências, testes e decisões da migração.
