@@ -14,6 +14,7 @@ import {
 } from './data/apgi'
 import logoUrl from '../assets/img/logo-imperio.png'
 import { StatusBadge } from './components/ui/status-badge'
+import { LearningHome, LearningGuide } from './LearningMode'
 
 type Theme = 'light' | 'dark' | 'system'
 type ViewMode = 'consulta' | 'aprendizado'
@@ -89,25 +90,31 @@ function AppLayout() {
   const cycleTheme = () => setTheme(theme === 'system' ? 'light' : theme === 'light' ? 'dark' : 'system')
   const ThemeIcon = theme === 'light' ? Sun : theme === 'dark' ? Moon : Monitor
   const currentFavorite = favorites.includes(location.pathname)
+  const visibleNavGroups = mode === 'aprendizado' ? [
+    { label: 'ACADEMIA', items: [{ to: '/', label: 'Trilha de aprendizado', icon: BookOpen }] },
+    { label: 'ESTUDO GUIADO', items: navGroups[1].items },
+    { label: 'PRÁTICA OPERACIONAL', items: navGroups[2].items },
+    navGroups[3],
+  ] : navGroups
 
-  return <div className={`app-shell ${collapsed ? 'sidebar-collapsed' : ''}`} style={{ '--sidebar-width': collapsed ? '72px' : '272px' } as React.CSSProperties}>
+  return <div data-view-mode={mode} className={`app-shell ${collapsed ? 'sidebar-collapsed' : ''}`} style={{ '--sidebar-width': collapsed ? '72px' : '272px' } as React.CSSProperties}>
     <aside className={`sidebar ${mobileOpen ? 'mobile-open' : ''}`}>
       <div className="brand"><img src={logoUrl} alt="Logo Grupo Império"/><div><strong>Assistente Império</strong><span>Guia prático para portabilidade</span></div></div>
       <nav aria-label="Navegação principal">
-        {navGroups.map(group => <div className="nav-group" key={group.label}><div className="nav-label">{group.label}</div>{group.items.map(item => <NavLink title={item.label} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} key={item.to} to={item.to} end={item.to === '/'}><item.icon aria-hidden="true"/><span>{item.label}</span></NavLink>)}</div>)}
+        {visibleNavGroups.map(group => <div className="nav-group" key={group.label}><div className="nav-label">{group.label}</div>{group.items.map(item => <NavLink title={item.label} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} key={item.to} to={item.to} end={item.to === '/'}><item.icon aria-hidden="true"/><span>{item.label}</span></NavLink>)}</div>)}
       </nav>
     </aside>
     <div className="content-area">
       <header className="topbar">
         <button className="icon-button" aria-label="Recolher ou expandir menu" onClick={() => innerWidth <= 760 ? setMobileOpen(!mobileOpen) : setCollapsed(!collapsed)}>{innerWidth <= 760 ? <Menu/> : collapsed ? <ChevronRight/> : <ChevronLeft/>}</button>
-        <div className="crumb">Assistente Império <span aria-hidden="true">/</span> {pageTitle}</div>
+        <div className="crumb">Assistente Império <span aria-hidden="true">/</span> {location.pathname === '/' && mode === 'aprendizado' ? 'Central de aprendizado' : pageTitle}</div>
         <button className="search-button" onClick={() => setSearchOpen(true)}><Search size={17}/><span>Pesquisar em tudo</span><kbd>Ctrl K</kbd></button>
         <select className="select" aria-label="Modo de conteúdo" value={mode} onChange={e => setMode(e.target.value as ViewMode)}><option value="consulta">Consulta</option><option value="aprendizado">Aprendizado</option></select>
         <button className="icon-button" aria-label={currentFavorite ? 'Remover página dos favoritos' : 'Favoritar página'} onClick={() => setFavorites(currentFavorite ? favorites.filter(item => item !== location.pathname) : [...favorites, location.pathname])}><Heart size={18} fill={currentFavorite ? 'currentColor' : 'none'}/></button>
         <button className="icon-button" aria-label={`Tema: ${theme}`} title={`Tema: ${theme}`} onClick={cycleTheme}><ThemeIcon size={18}/></button>
       </header>
-      <main><Routes>
-        <Route path="/" element={<HomePage/>}/><Route path="/bancos" element={<BanksPage/>}/><Route path="/bancos/:bankId" element={<BankPage mode={mode}/>}/>
+      <main>{mode === 'aprendizado' && <LearningGuide path={location.pathname}/>}<Routes>
+        <Route path="/" element={mode === 'aprendizado' ? <LearningHome/> : <HomePage/>}/><Route path="/bancos" element={<BanksPage/>}/><Route path="/bancos/:bankId" element={<BankPage mode={mode}/>}/>
         <Route path="/quem-porta" element={<PortabilityPage/>}/><Route path="/especies" element={<SpeciesPage/>}/><Route path="/minimos" element={<MinimumsPage/>}/>
         <Route path="/regras" element={<RulesPage/>}/><Route path="/comparador" element={<ComparePage/>}/><Route path="/calculadora-troco" element={<CashbackCalculator/>}/>
         <Route path="/calculadora-cidadao" element={<CitizenCalculator/>}/><Route path="/checklist" element={<ChecklistPage/>}/>
@@ -208,7 +215,7 @@ function ChecklistPage() {
 
 function FavoritesPage() { const [favorites, setFavorites] = useStoredState<string[]>('apgi-favorites', []); return <div className="page"><PageHeader title="Favoritos" description="Atalhos salvos somente neste navegador, sem dados pessoais."/>{favorites.length ? <div className="grid bank-grid">{favorites.map(path => <div className="card" key={path}><NavLink to={path}>{titles[path] ?? bankById[path.split('/')[2] as BankId]?.name ?? path}</NavLink><button className="icon-button" style={{ float: 'right' }} onClick={() => setFavorites(favorites.filter(item => item !== path))}><X size={16}/></button></div>)}</div> : <div className="notice">Nenhum favorito salvo.</div>}</div> }
 function HistoryPage({ history, clear }: { history: string[]; clear: () => void }) { return <div className="page"><PageHeader title="Histórico de consultas" description="Últimas páginas acessadas neste navegador. Nenhuma informação de cliente é registrada."/><div className="toolbar"><button className="button secondary" onClick={clear}>Limpar histórico</button></div>{history.length ? <div className="card"><ul className="rule-list">{history.map(path => <li key={path}><NavLink to={path}>{titles[path] ?? bankById[path.split('/')[2] as BankId]?.name ?? path}</NavLink></li>)}</ul></div> : <div className="notice">O histórico está vazio.</div>}</div> }
-function SettingsPage({ theme, setTheme, mode, setMode }: { theme: Theme; setTheme: (value: Theme) => void; mode: ViewMode; setMode: (value: ViewMode) => void }) { return <div className="page"><PageHeader title="Configurações" description="Preferências de aparência e profundidade do conteúdo, salvas localmente."/><div className="split"><section className="card"><h2>Tema</h2><p>Escolha claro, escuro ou automático.</p><select className="select" value={theme} onChange={e => setTheme(e.target.value as Theme)}><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Automático</option></select></section><section className="card"><h2>Modo de conteúdo</h2><p>Consulta prioriza objetividade; aprendizado exibe contexto adicional.</p><select className="select" value={mode} onChange={e => setMode(e.target.value as ViewMode)}><option value="consulta">Consulta</option><option value="aprendizado">Aprendizado</option></select></section></div></div> }
+function SettingsPage({ theme, setTheme, mode, setMode }: { theme: Theme; setTheme: (value: Theme) => void; mode: ViewMode; setMode: (value: ViewMode) => void }) { return <div className="page"><PageHeader title="Configurações" description="Preferências de aparência e profundidade do conteúdo, salvas localmente."/><div className="split"><section className="card"><h2>Tema</h2><p>Escolha claro, escuro ou automático.</p><select className="select" value={theme} onChange={e => setTheme(e.target.value as Theme)}><option value="light">Claro</option><option value="dark">Escuro</option><option value="system">Automático</option></select></section><section className="card"><h2>Modo de conteúdo</h2><p>Consulta prioriza respostas rápidas; aprendizado oferece trilha, exercícios, progresso e orientações de estudo.</p><select className="select" value={mode} onChange={e => setMode(e.target.value as ViewMode)}><option value="consulta">Consulta</option><option value="aprendizado">Aprendizado</option></select></section></div></div> }
 
 function SearchDialog({ close, navigate }: { close: () => void; navigate: (path: string) => void }) {
   const [query, setQuery] = useState('')
